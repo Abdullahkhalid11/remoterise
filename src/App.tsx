@@ -14,7 +14,8 @@ import { AdminDashboard, ContributorDashboard } from './pages/Dashboards'
 import { About, Contact, Disclosure, Platforms, Privacy } from './pages/StaticPages'
 
 function Guard({ role, children }: { role: Role; children: ReactNode }) {
-  const { user } = useAuth()
+  const { user, loading } = useAuth()
+  if (loading) return <p className="px-4 py-14 text-center">Checking session…</p>
   if (!user) return <Navigate to="/login" replace />
   if (user.role !== role) return <Navigate to={user.role === 'super_admin' ? '/admin' : '/contributor'} replace />
   return <>{children}</>

@@ -21,7 +21,7 @@ const schema = z.object({
   experienceLevel: z.string().optional(),
   remoteLocation: z.string().trim().min(1, 'Remote location is required'),
   eligibleCountries: z.string().optional(),
-  pakistanStatus: z.enum(['confirmed_open', 'confirm_on_platform', 'not_open']),
+  pakistanStatus: z.enum(['confirmed_open', 'not_stated']),
   compMin: num, compMax: num,
   currency: z.string().optional(), unit: z.string().optional(),
   applicationUrl: z.string().trim().refine((v) => { try { return ['http:', 'https:'].includes(new URL(v).protocol) } catch { return false } }, 'Enter a valid http or https URL'),
@@ -40,7 +40,7 @@ export default function JobForm() {
   const [locked, setLocked] = useState('')
   const { register, handleSubmit, reset, formState: { errors } } = useForm<F>({
     resolver: zodResolver(schema),
-    defaultValues: { category: '', jobType: '', pakistanStatus: 'confirm_on_platform', remoteLocation: 'Remote', currency: 'USD', unit: 'hourly' },
+    defaultValues: { category: '', jobType: '', pakistanStatus: 'not_stated', remoteLocation: 'Remote', currency: 'USD', unit: 'hourly' },
   })
   const isAdmin = user?.role === 'super_admin'
   const back = isAdmin ? '/admin' : '/contributor'
@@ -91,7 +91,7 @@ export default function JobForm() {
         <div><label className="label" htmlFor="remoteLocation">Remote location *</label><input id="remoteLocation" className="input" {...register('remoteLocation')} /><Err k="remoteLocation" /></div>
         <div><label className="label" htmlFor="eligibleCountries">Eligible countries (comma separated)</label><input id="eligibleCountries" className="input" {...register('eligibleCountries')} placeholder="Worldwide, or Pakistan, India" /></div>
         <div><label className="label" htmlFor="pakistanStatus">Pakistan status *</label><select id="pakistanStatus" className="input" {...register('pakistanStatus')}>{Object.entries(PAKISTAN_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-          <p className="mt-1 text-xs text-navy-900/60">Choose "confirmed" only if the platform says so in writing.</p></div>
+          <p className="mt-1 text-xs text-navy-900/60">Choose "Open to Pakistan" only if the platform confirms it in writing. Do not post jobs that exclude Pakistan.</p></div>
         <div><label className="label" htmlFor="compMin">Pay minimum (verified only)</label><input id="compMin" className="input" inputMode="decimal" {...register('compMin')} /><Err k="compMin" /></div>
         <div><label className="label" htmlFor="compMax">Pay maximum</label><input id="compMax" className="input" inputMode="decimal" {...register('compMax')} /><Err k="compMax" /></div>
         <div><label className="label" htmlFor="currency">Currency</label><input id="currency" className="input" {...register('currency')} /></div>

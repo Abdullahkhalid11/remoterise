@@ -33,19 +33,16 @@ export default function Home() {
           </div>
           <div className="self-center rounded-2xl border border-white/15 bg-navy-800 p-6">
             <p className="font-display text-xl font-bold">Checked for Pakistan</p>
-            <p className="mt-2 text-sm text-white/70">Every listing carries one of three labels, so you know before you spend time on an interview.</p>
+            <p className="mt-2 text-sm text-white/70">Every listing carries one of two labels, so you know before you spend time on an interview.</p>
             <ul className="mt-4 space-y-2 text-sm font-bold">
               <li className="rounded-md border-l-4 border-emerald-500 bg-white/5 px-3 py-2">Open to Pakistan (platform confirmed)</li>
-              <li className="rounded-md border-l-4 border-amber-400 bg-white/5 px-3 py-2">Platform confirms your country</li>
-              <li className="rounded-md border-l-4 border-red-500 bg-white/5 px-3 py-2">Not open to Pakistan</li>
+              <li className="rounded-md border-l-4 border-amber-400 bg-white/5 px-3 py-2">Global, Pakistan not excluded</li>
             </ul>
           </div>
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl space-y-16 px-4 py-14">
-        <p className="rounded-lg bg-amber-100 px-4 py-3 text-sm text-amber-900">The listings below are demonstration data, not verified live openings.</p>
-
         <section aria-labelledby="feat">
           <h2 id="feat" className="mb-5 text-2xl font-bold">Featured opportunities</h2>
           {!jobs ? <p>Loading opportunities</p> : jobs.length === 0 ? <p>No published opportunities yet.</p> : (

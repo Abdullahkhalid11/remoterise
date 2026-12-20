@@ -28,8 +28,7 @@ export function AdminDashboard() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-3xl font-bold">Admin dashboard</h1>
-        <div className="flex gap-2"><Link to="/admin/jobs/new" className="btn-primary"><Plus size={16} /> Add job</Link>
-          <button className="btn-ghost" onClick={() => { if (confirm('Reset all demo data and clicks?')) { api.resetDemo(); void refresh() } }}>Reset demo data</button></div></div>
+        <div className="flex gap-2"><Link to="/admin/jobs/new" className="btn-primary"><Plus size={16} /> Add job</Link></div></div>
       <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-6">
         <Stat label="Total jobs" value={jobs.length} /><Stat label="Published" value={n('published')} /><Stat label="Pending approval" value={n('pending')} />
         <Stat label="Rejected" value={n('rejected')} /><Stat label="Expired" value={n('expired')} /><Stat label="Apply clicks" value={clicks.total} />
@@ -48,9 +47,8 @@ export function AdminDashboard() {
                 <td className="px-3 py-2">{j.platform}</td><td className="px-3 py-2">{j.submittedByName}</td><td className="px-3 py-2">{fmtDate(j.createdAt)}</td>
                 <td className="px-3 py-2"><StatusBadge s={j.status} /></td><td className="px-3 py-2">{clicks.byJob[j.id] ?? 0}</td>
                 <td className="px-3 py-2"><div className="flex flex-wrap gap-1.5">
-                  {j.status !== 'draft' && j.status !== 'published' && j.status !== 'rejected' && j.status !== 'expired' ? null : null}
                   <Link className="btn-ghost !px-2 !py-1" to={`/admin/jobs/${j.id}/edit`}>Edit</Link>
-                  {(j.status === 'pending') && <><button className="btn-teal !px-2 !py-1" onClick={() => act(() => api.review(j.id, 'approve', user), 'Approved and published')}>Approve</button>
+                  {j.status === 'pending' && <><button className="btn-teal !px-2 !py-1" onClick={() => act(() => api.review(j.id, 'approve', user), 'Approved and published')}>Approve</button>
                     <button className="btn-ghost !px-2 !py-1" onClick={() => { const r = prompt('Reason for rejection (shown to the contributor)'); if (r !== null) void act(() => api.review(j.id, 'reject', user, r), 'Rejected') }}>Reject</button></>}
                   {(j.status === 'draft' || j.status === 'rejected' || j.status === 'expired') && <button className="btn-teal !px-2 !py-1" onClick={() => act(() => api.review(j.id, 'publish', user), 'Published')}>Publish</button>}
                   {j.status === 'published' && <><button className="btn-ghost !px-2 !py-1" onClick={() => act(() => api.review(j.id, 'unpublish', user), 'Unpublished')}>Unpublish</button>
