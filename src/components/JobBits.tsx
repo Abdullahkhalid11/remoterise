@@ -7,10 +7,12 @@ import { api } from '../lib/store'
 
 const pk: Record<PakistanStatus, string> = {
   confirmed_open: 'bg-emerald-100 text-emerald-900 border-emerald-600',
-  confirm_on_platform: 'bg-amber-100 text-amber-900 border-amber-600',
-  not_open: 'bg-red-100 text-red-900 border-red-600',
+  not_stated: 'bg-amber-100 text-amber-900 border-amber-600',
 }
-const edge: Record<PakistanStatus, string> = { confirmed_open: 'border-l-emerald-600', confirm_on_platform: 'border-l-amber-500', not_open: 'border-l-red-600' }
+const edge: Record<PakistanStatus, string> = {
+  confirmed_open: 'border-l-emerald-600',
+  not_stated: 'border-l-amber-500',
+}
 
 export const PakistanBadge = ({ s }: { s: PakistanStatus }) => (
   <span className={`inline-block rounded-md border px-2 py-0.5 text-xs font-bold ${pk[s]}`}>{PAKISTAN_LABEL[s]}</span>

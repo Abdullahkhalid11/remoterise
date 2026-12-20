@@ -39,12 +39,11 @@ type Row = {
 const PK_TO_DB: Record<PakistanStatus, string> = {
   confirmed_open: 'confirmed',
   not_stated: 'not_stated',
-  not_open: 'not_eligible',
 }
 const PK_FROM_DB: Record<string, PakistanStatus> = {
   confirmed: 'confirmed_open',
   not_stated: 'not_stated',
-  not_eligible: 'not_open',
+  not_eligible: 'not_stated',
 }
 
 export type JobInput = Omit<
