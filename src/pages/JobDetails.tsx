@@ -41,6 +41,7 @@ export default function JobDetails() {
           <div className="panel"><ApplyButton job={job} className="btn-primary w-full" />
             <p className="mt-3 text-xs leading-relaxed text-navy-900/70">{DISCLOSURE}</p></div>
           <dl className="panel space-y-2 text-sm">{rows.map(([k, v]) => <div key={k}><dt className="font-bold">{k}</dt><dd className="text-navy-900/80">{v}</dd></div>)}</dl>
+          {comp && <p className="panel text-xs leading-relaxed text-navy-900/70">Pay shown is the platform's listed range. Output-based pay means your actual hourly earnings may vary. Check the platform for full terms.</p>}
         </aside>
       </div>
     </div>
