@@ -38,10 +38,10 @@ export const Disclosure = () => (
 export const Privacy = () => (
   <Page title="Privacy policy">
     <p className="rounded-lg bg-amber-100 px-4 py-3 text-sm text-amber-900">Draft. Have a qualified person review it before launch.</p>
-    <p className="text-sm text-navy-900/70">Last updated: [date]</p>
+    <p className="text-sm text-navy-900/70">Last updated: 21 December 2026</p>
 
     <h2 className="pt-2 text-xl font-bold">Who we are</h2>
-    <p>RemoteRise is an independent job directory run by [your name or business name]. Contact us at <a className="font-bold text-teal-dark" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <p>RemoteRise is an independent job directory run by Abdullah Khalid. Contact us at <a className="font-bold text-teal-dark" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 
     <h2 className="pt-2 text-xl font-bold">Visitors</h2>
     <p>You can browse RemoteRise without an account. We do not ask for your name, email address or CV.</p>
