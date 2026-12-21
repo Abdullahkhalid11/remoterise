@@ -10,7 +10,9 @@ export default function Home() {
   const [jobs, setJobs] = useState<Job[] | null>(null)
   const [q, setQ] = useState('')
   const nav = useNavigate()
-  useEffect(() => { void api.listPublished().then((j) => setJobs(j.sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '')))) }, [])
+  useEffect(() => {
+    void api.listPublished().then((j) => setJobs(j.sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''))))
+  }, [])
   const go = (e: FormEvent) => { e.preventDefault(); nav(`/jobs?q=${encodeURIComponent(q)}`) }
   const platforms = jobs ? [...new Set(jobs.map((j) => j.platform))] : []
   return (
@@ -26,17 +28,17 @@ export default function Home() {
               <button className="btn-primary !px-5"><Search size={18} /> Search</button>
             </form>
             <div className="mt-6 flex flex-wrap gap-2">
-              {CATEGORIES.slice(0, 7).map((c) => (
+              {CATEGORIES.map((c) => (
                 <Link key={c} to={`/jobs?category=${encodeURIComponent(c)}`} className="rounded-full border border-white/25 px-3.5 py-1.5 text-sm font-bold hover:bg-teal hover:text-navy-950">{c}</Link>
               ))}
             </div>
           </div>
           <div className="self-center rounded-2xl border border-white/15 bg-navy-800 p-6">
-            <p className="font-display text-xl font-bold">Checked for Pakistan</p>
-            <p className="mt-2 text-sm text-white/70">Every listing carries one of two labels, so you know before you spend time on an interview.</p>
-            <ul className="mt-4 space-y-2 text-sm font-bold">
-              <li className="rounded-md border-l-4 border-emerald-500 bg-white/5 px-3 py-2">Open to Pakistan (platform confirmed)</li>
-              <li className="rounded-md border-l-4 border-amber-400 bg-white/5 px-3 py-2">Global, Pakistan not excluded</li>
+            <p className="font-display text-xl font-bold">How we check listings</p>
+            <ul className="mt-4 space-y-3 text-sm">
+              <li className="rounded-md border-l-4 border-teal bg-white/5 px-3 py-2">Every listing is written in our own words.</li>
+              <li className="rounded-md border-l-4 border-teal bg-white/5 px-3 py-2">Pay is shown as the platform lists it, with output-based pay marked clearly.</li>
+              <li className="rounded-md border-l-4 border-teal bg-white/5 px-3 py-2">Listings we cannot verify are removed.</li>
             </ul>
           </div>
         </div>
@@ -51,8 +53,8 @@ export default function Home() {
         </section>
 
         <section aria-labelledby="cat">
-          <h2 id="cat" className="mb-5 text-2xl font-bold">Browse by category</h2>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <h2 id="cat" className="mb-5 text-2xl font-bold">Browse by field</h2>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
             {CATEGORIES.map((c) => (
               <Link key={c} to={`/jobs?category=${encodeURIComponent(c)}`} className="panel flex items-center justify-between font-bold hover:border-teal">
                 {c} <span className="text-sm text-navy-900/50">{jobs ? jobs.filter((j) => j.category === c).length : 0}</span>
@@ -79,8 +81,8 @@ export default function Home() {
         <section aria-labelledby="how" className="rounded-2xl bg-navy-900 p-8 text-white">
           <h2 id="how" className="mb-6 text-2xl font-bold">How RemoteRise works</h2>
           <ol className="grid gap-6 md:grid-cols-3">
-            <li><p className="font-display text-lg font-bold text-teal">1. Search</p><p className="mt-1 text-sm text-white/75">Filter by skill, category, platform and Pakistan status.</p></li>
-            <li><p className="font-display text-lg font-bold text-teal">2. Read the details</p><p className="mt-1 text-sm text-white/75">See eligibility, pay when verified, and when we last checked the listing.</p></li>
+            <li><p className="font-display text-lg font-bold text-teal">1. Search</p><p className="mt-1 text-sm text-white/75">Filter by field, skill, platform, job type and pay.</p></li>
+            <li><p className="font-display text-lg font-bold text-teal">2. Read the details</p><p className="mt-1 text-sm text-white/75">See the pay model, skills and when we last checked the listing.</p></li>
             <li><p className="font-display text-lg font-bold text-teal">3. Apply on the platform</p><p className="mt-1 text-sm text-white/75">The Apply button opens the platform's own page. We never apply for you.</p></li>
           </ol>
         </section>

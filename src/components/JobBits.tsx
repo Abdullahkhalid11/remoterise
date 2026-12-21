@@ -5,15 +5,11 @@ import { PAKISTAN_LABEL } from '../types'
 import { fmtComp, fmtDate } from '../lib/utils'
 import { api } from '../lib/store'
 
+// Internal use only (admin tools). Not shown on public job cards.
 const pk: Record<PakistanStatus, string> = {
   confirmed_open: 'bg-emerald-100 text-emerald-900 border-emerald-600',
   not_stated: 'bg-amber-100 text-amber-900 border-amber-600',
 }
-const edge: Record<PakistanStatus, string> = {
-  confirmed_open: 'border-l-emerald-600',
-  not_stated: 'border-l-amber-500',
-}
-
 export const PakistanBadge = ({ s }: { s: PakistanStatus }) => (
   <span className={`inline-block rounded-md border px-2 py-0.5 text-xs font-bold ${pk[s]}`}>{PAKISTAN_LABEL[s]}</span>
 )
@@ -29,15 +25,14 @@ export const DemoTag = () => <span className="rounded-md bg-navy-900 px-2 py-0.5
 export function JobCard({ job }: { job: Job }) {
   const comp = fmtComp(job)
   return (
-    <article className={`flex flex-col rounded-xl border border-l-4 border-navy-900/10 bg-white p-5 ${edge[job.pakistanStatus]}`}>
+    <article className="flex flex-col rounded-xl border border-l-4 border-l-teal border-navy-900/10 bg-white p-5">
       <div className="mb-1 flex flex-wrap items-center gap-2 text-xs font-bold text-navy-900/60">
         <span>{job.platform}</span><span aria-hidden="true">/</span><span>{job.category}</span>
         {job.isDemo && <DemoTag />}
       </div>
       <h3 className="text-lg font-bold leading-snug"><Link to={`/jobs/${job.id}`} className="hover:text-teal-dark">{job.title}</Link></h3>
-      <div className="mt-2"><PakistanBadge s={job.pakistanStatus} /></div>
       <ul className="mt-3 space-y-1 text-sm text-navy-900/80">
-        <li className="flex items-center gap-2"><MapPin size={14} />{job.remoteLocation}{job.eligibleCountries.length ? `, ${job.eligibleCountries.join(', ')}` : ''}</li>
+        <li className="flex items-center gap-2"><MapPin size={14} />{job.remoteLocation}</li>
         <li className="flex items-center gap-2"><Clock size={14} />{job.jobType}{job.experienceLevel ? `, ${job.experienceLevel} level` : ''}</li>
         {comp && <li className="flex items-center gap-2"><BadgeCheck size={14} />{comp}</li>}
       </ul>
