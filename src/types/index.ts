@@ -35,8 +35,8 @@ export interface Job {
   isDemo?: boolean
 }
 
-export const CATEGORIES = ['AI & Machine Learning', 'Engineering', 'Science', 'Management & Finance', 'Social Science']
-export const JOB_TYPES = ['Contract', 'Part-time', 'Full-time', 'Freelance project', 'Task-based']
+export const CATEGORIES = ['AI & Machine Learning', 'Engineering', 'Science', 'Management & Finance', 'Social Science', 'Other']
+export const JOB_TYPES = ['Hourly contract', 'Freelance project', 'Task-based', 'Full-time']
 export const LEVELS = ['Entry', 'Mid', 'Senior', 'Expert', 'Any']
 
 // Used only by the admin job form. Not shown to visitors.
