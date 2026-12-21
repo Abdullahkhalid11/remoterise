@@ -38,7 +38,30 @@ export const Disclosure = () => (
 export const Privacy = () => (
   <Page title="Privacy policy">
     <p className="rounded-lg bg-amber-100 px-4 py-3 text-sm text-amber-900">Draft. Have a qualified person review it before launch.</p>
-    <p>Visitors do not need an account. When you press Apply we record an anonymous click against the job, with no name, email or IP address. Administrators sign in with an email and password handled by our authentication provider.</p>
+    <p className="text-sm text-navy-900/70">Last updated: [date]</p>
+
+    <h2 className="pt-2 text-xl font-bold">Who we are</h2>
+    <p>RemoteRise is an independent job directory run by [your name or business name]. Contact us at <a className="font-bold text-teal-dark" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+
+    <h2 className="pt-2 text-xl font-bold">Visitors</h2>
+    <p>You can browse RemoteRise without an account. We do not ask for your name, email address or CV.</p>
+    <p>When you press Apply, we record the click: which job it was, the time, and a source label. We do not store your name or email address with the click. Our hosting provider keeps standard server logs, which can include IP addresses, to keep the site running and secure.</p>
+
+    <h2 className="pt-2 text-xl font-bold">Administrators and contributors</h2>
+    <p>Administrators and contributors sign in with an email address and password, handled by Supabase Auth. We store the account's name, email address and role so the site can work.</p>
+    <p>Your sign-in session is kept in your browser's local storage so that you stay signed in. We do not use it for tracking.</p>
+
+    <h2 className="pt-2 text-xl font-bold">Service providers</h2>
+    <p>We use Supabase for the database and sign-in, and Vercel for hosting. They process data on our behalf.</p>
+
+    <h2 className="pt-2 text-xl font-bold">Analytics and advertising</h2>
+    <p>We do not currently use analytics or advertising trackers. If we add any, we will update this page first.</p>
+
+    <h2 className="pt-2 text-xl font-bold">Your choices</h2>
+    <p>You can clear your browser's local storage at any time. To ask what data we hold about you, or to ask us to delete it, email us at the address above.</p>
+
+    <h2 className="pt-2 text-xl font-bold">Changes</h2>
+    <p>We will update this page if our practices change, and show the new date at the top.</p>
   </Page>
 )
 
