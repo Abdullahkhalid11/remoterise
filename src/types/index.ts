@@ -35,9 +35,11 @@ export interface Job {
   isDemo?: boolean
 }
 
-export const CATEGORIES = ['AI Training', 'AI/ML', 'Software Engineering', 'Data Science', 'Coding', 'Generalist', 'Medical', 'Other']
+export const CATEGORIES = ['AI & Machine Learning', 'Engineering', 'Science', 'Management & Finance', 'Social Science']
 export const JOB_TYPES = ['Contract', 'Part-time', 'Full-time', 'Freelance project', 'Task-based']
 export const LEVELS = ['Entry', 'Mid', 'Senior', 'Expert', 'Any']
+
+// Used only by the admin job form. Not shown to visitors.
 export const PAKISTAN_LABEL: Record<PakistanStatus, string> = {
   confirmed_open: 'Open to Pakistan (platform confirmed)',
   not_stated: 'Global, Pakistan not excluded',
